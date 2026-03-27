@@ -1,0 +1,20 @@
+[package]
+name = "aitherflow-models"
+version = "0.1.0"
+edition = "2021"
+description = "MCP server for calling external AI models (OpenRouter, Google Gemini, Ollama) with vision support"
+
+[[bin]]
+name = "aitherflow-models"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+keyring = { version = "3", features = ["sync-secret-service"] }
+reqwest = { version = "0.12", features = ["json"] }
+base64 = "0.22"
+tokio = { version = "1", features = ["process", "io-util", "sync", "macros", "rt-multi-thread", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
